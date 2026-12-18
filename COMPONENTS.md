@@ -14,6 +14,8 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 | 模糊剧透 | 悬停显形、点击常驻 | 悬停 / 聚焦显形 | 用于剧透文本 |
 
 > 写 HTML 块时，前后都要留空行；否则 Markdown 解析器不会把它当作独立 HTML 块。
+>
+> 注意：Typora 会剥掉原始 HTML 里的 `class` / `id` / `data-*` 属性。主题已按结构匹配卡片和多图；推荐卡片请保留最外层 `<div>`，剧透请保留 `role="button"`，它们是 Typora 里识别对应组件的标记。
 
 ---
 
@@ -42,22 +44,27 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 **自定义 logo：**
 
 ```html
-<a class="fi-md-card" href="https://flowersink.com">
-  <img src="https://api.flowersink.com/uploads/logo.webp" alt="">
-  <b>花墨</b>
-  <small>一句话介绍，最多显示两行。</small>
-</a>
+<div>
+  <a class="fi-md-card" href="https://flowersink.com">
+    <img src="https://api.flowersink.com/uploads/logo.webp" alt="">
+    <b>花墨</b>
+    <small>一句话介绍，最多显示两行。</small>
+  </a>
+</div>
 ```
 
 **GitHub 项目（不给 logo）：**
 
 ```html
-<a class="fi-md-card" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
-  <b>FlowersInkV2</b>
-  <small>花墨博客主站。</small>
-</a>
+<div>
+  <a class="fi-md-card" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
+    <b>FlowersInkV2</b>
+    <small>花墨博客主站。</small>
+  </a>
+</div>
 ```
 
+- 最外层必须包一层 `<div>`：Typora 只把以 `<div>` 等块级标签开头的 HTML 当作 HTML 块，`<a>` 开头会被当成普通段落里的行内链接，卡片样式不会生效。
 - 子元素不用写 class：`img` 是 logo，`<b>` / `<strong>` 是标题，`<small>` 是介绍。旧的 `fi-md-card__logo` / `fi-md-card__title` / `fi-md-card__desc` 写法仍然兼容。
 - 省略 logo 时：
   - 链接以 `https://github.com/`（或 `http://github.com/`、`https://www.github.com/`）开头，自动绘制 GitHub 标记；也可以显式加 `fi-md-card--github` 类；
@@ -91,15 +98,16 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 
 ## 5. 模糊剧透
 
-在段落中行内包裹文字即可，不需要手写额外属性：
+在段落中行内包裹文字即可：
 
 ```markdown
-普通文字 <span class="fi-md-spoiler">被模糊的剧透内容</span> 继续文字。
+普通文字 <span class="fi-md-spoiler" role="button">被模糊的剧透内容</span> 继续文字。
 ```
 
 - 默认：细腻模糊 + 轻微淡化 + 浅色底，自动换行时每行一致（`box-decoration-break: clone`）。
 - **悬停**或**键盘聚焦**：立即显形。
-- 主站**点击**（或按 `Enter` / `空格`）：加上 `.is-revealed` 后常驻显示、可选中复制；运行时会自动补齐 `tabindex` / `role` 和键盘事件，无需手写。
+- 主站**点击**（或按 `Enter` / `空格`）：加上 `.is-revealed` 后常驻显示、可选中复制；运行时会自动补齐 `tabindex` 和键盘事件，无需手写。
+- `role="button"` 必须保留：Typora 会剥掉 `class`，靠它识别剧透片段；主站也用它表示可点击交互。
 - Typora 没有脚本：悬停即可显形；如果希望在 Typora 里点击聚焦后也保持显示，可以额外加可选属性 `tabindex="0"`。
 - 长句可整段包裹，也可以在同一段里放多个剧透片段。
 
