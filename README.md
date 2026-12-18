@@ -95,7 +95,7 @@ node scripts/preview-server.mjs
 ## 已知边界
 
 - Typora 1.x 主题只有 CSS，没有脚本能力；Typora 2.0 的扩展系统（Beta）不在此仓库范围内。
-- 公共组件在 Typora 中只呈现纯 CSS 部分：堆叠图片是静态扇形、没有翻页与点击放大，模糊剧透靠悬停 / 聚焦显形，GitHub 提交热力图只在主站提供；详见 `COMPONENTS.md`。
+- 公共组件在 Typora 中只呈现纯 CSS 部分：堆叠图片是静态扇形、没有翻页与点击放大，模糊剧透靠悬停 / 聚焦显形，GitHub 提交热力图通过图片接口展示静态 SVG（没有年份切换与悬停提示）；详见 `COMPONENTS.md`。
 - Windows 原生标题栏与顶部菜单栏（文件 / 编辑 / 段落…）由 Electron 与系统绘制，主题 CSS 无法着色；侧栏、应用内菜单、对话框、查找条、状态栏、源码模式和设置页都由本主题统一覆盖。
 - 主站改版导致 token 选择器或 `#currentAnchor` 结构消失时，`build-theme.mjs` 会报错退出，不会静默生成半成品。
 - 字体来自主站（Inter / Noto Sans SC / Noto Emoji），均为 SIL OFL 授权，随仓库一起分发。

@@ -8,7 +8,7 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 | 组件 | 主站 | Typora | 说明 |
 | --- | --- | --- | --- |
 | 照片说明 | 运行时改写为 `figure.md-figure` | CSS 等效样式 | 图片 + 紧跟的引用块 |
-| GitHub 提交热力图 | 支持（Angular 组件） | 不支持 | 实时接口数据，Typora 只有 CSS |
+| GitHub 提交热力图 | 支持（关于页交互组件 / Markdown 静态图） | 支持（静态图） | 固定为默认用户，接口不接受自定义 username |
 | 推荐卡片 | 支持 | 支持（静态） | 网站 / 博客 / GitHub 项目 |
 | 多图与堆叠图片 | 支持（≥3 张可翻页、可放大） | 静态并排 / 扇形堆叠 | 2 张并排，≥3 张堆叠 |
 | 模糊剧透 | 悬停显形、点击常驻 | 悬停 / 聚焦显形 | 用于剧透文本 |
@@ -33,7 +33,18 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 
 ## 2. GitHub 提交热力图
 
-仅主站「关于」页支持：正文里单独一行写 `@github-contributions`，页面运行时把它换成实时贡献图组件；不写时组件默认留在正文之后。Typora 无法获取实时数据，请不要把热力图作为 Typora 预览的一部分。
+**关于页交互组件（仅主站）：** 正文里单独一行写 `@github-contributions`，页面运行时把它换成实时贡献图组件（可切年份、悬停看提交数）；不写时组件默认留在正文之后。
+
+**Typora / 通用 Markdown 静态图：** 用普通图片语法引用接口生成的 SVG，Typora 与主站都能渲染：
+
+```markdown
+![GitHub 贡献热力图](https://api.flowersink.com/github/contributions.svg)
+```
+
+- 想固定看某一年可加 `?year=2025`，例如 `https://api.flowersink.com/github/contributions.svg?year=2025`。
+- 图内已含总计、月份刻度与色阶图例；宽度自动撑满版心（最大 771px），无边框阴影，透明底适配明暗主题。
+- 固定展示服务端默认配置的 GitHub 用户（`GITHUB_USERNAME`），**不接受 username 参数**；传入也会被忽略，避免公开接口被滥用。
+- Typora 里是静态图片，没有年份切换和悬停提示（Typora 主题不能执行脚本）。
 
 ---
 

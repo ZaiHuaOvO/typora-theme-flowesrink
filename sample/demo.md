@@ -98,6 +98,10 @@ export function greet(name: string): string {
 
 普通文字之间可以插入 <span class="fi-md-spoiler" role="button">被细腻模糊处理的剧透内容</span>，悬停即可显形（在 Typora 里如需点击聚焦后保持显示，可额外加上 tabindex="0"）。
 
+### GitHub 贡献热力图
+
+![GitHub 贡献热力图](https://api.flowersink.com/github/contributions.svg)
+
 ### 提示块
 
 > [!NOTE]
