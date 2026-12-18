@@ -206,7 +206,10 @@ function buildCodeHighlight(markdownCss) {
     }
     if (!color) color = group.fallback;
     const selectors = group.classes
-      .map((cls) => `#write .md-fences .cm-s-inner .${cls}`)
+      .flatMap((cls) => [
+        `#write .md-fences .cm-s-inner .${cls}`,
+        `#typora-source .cm-s-inner .${cls}`,
+      ])
       .join(',\n');
     lines.push(`${selectors} {\n  color: ${color};\n}`);
   }
@@ -334,6 +337,12 @@ function main() {
   const overlay = overlaySource.replace('/* @@CODE_HIGHLIGHT@@ */', codeHighlight);
 
   const info = gitInfo(sourceDir);
+  // 主站暗色块只覆盖颜色 / 阴影 / 渐变，字体、间距等结构 token 只在明亮块里定义；
+  // Typora 一次只能加载一个主题文件，所以暗色主题要把明亮块作为结构基底再叠加暗色覆盖。
+  const darkTokensBody = `${lightBody}
+
+/* ── 暗色覆盖（fi-tokens.css 的 :root[data-theme='dark'] 块） ── */
+${darkBody}`;
   const outputs = [
     {
       file: 'flowerink.css',
@@ -343,7 +352,7 @@ function main() {
     {
       file: 'flowerink-dark.css',
       variant: 'dark',
-      tokensBody: darkBody,
+      tokensBody: darkTokensBody,
     },
   ];
 

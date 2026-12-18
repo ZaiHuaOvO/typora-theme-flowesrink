@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowerink for Typora — settings preview</title>
+  <!-- 模拟 setting.html 的加载顺序：内联默认变量 → 主题 CSS → Preferences.css → electron.css -->
+  <style>:root{--bg-color:#fff;--primary-color:#428bca;--monospace:"Lucida Console",Consolas,"Courier",monospace;--text-color:#333333;--active-file-bg-color:#eee;--active-file-text-color:inherit;--item-hover-bg-color:rgba(229, 229, 229, 0.59);--item-hover-text-color:inherit}</style>
+  <link rel="stylesheet" href="../flowerink.css" id="theme">
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+      document.getElementById('theme').href = '../flowerink-dark.css';
+      document.documentElement.dataset.previewTheme = 'dark';
+    }
+  </script>
+  <style>
+    /* 模拟 Preferences.962926a4.css（加载在主题 CSS 之后） */
+    * { box-sizing: border-box; }
+    button, input, optgroup, select, textarea { color: inherit; font: inherit; margin: 0; }
+    html { height: 100%; width: 100%; overflow: hidden; background: var(--bg-color); font-size: 13px; }
+    body { height: 100%; padding: 0; margin: 0; font-family: system, -apple-system, "Helvetica Neue", Helvetica, "Segoe UI", sans-serif; font-size: 13px; line-height: 1.6; color: #333; background-color: transparent; }
+    h1, h2, h3, h4, h5, h6 { margin-top: 20px; margin-bottom: 10px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    h3 { font-size: 24px; }
+    .window { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; background-color: #fff; }
+    .window-content { position: relative; overflow-y: auto; display: flex; flex: 1 1; }
+    .pane-group { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; }
+    .pane { position: relative; overflow-y: auto; flex: 1 1; border-left: 1px solid #ddd; }
+    .pane-sm { width: 190px; max-width: 220px; min-width: 150px; }
+    .sidebar { background-color: #f5f5f4; padding-top: 42px; }
+    .pane, .window, .sidebar { background: transparent; text-align: left; }
+    .list-group { width: 100%; list-style: none; margin: 0; padding: 0; }
+    .list-group-item { padding: 10px; font-size: 12px; color: #414142; border-top: 1px solid #ddd; }
+    .nav-group { font-size: 14px; }
+    .nav-group-item { display: block; color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 6px; margin: 4px 12px; padding: 6px 8px; }
+    .nav-group-item:active, .nav-group-item.active { background: #4b4b4b; color: #fff; }
+    .nav-group-title { margin: 0; padding: 10px 10px 2px; font-size: 12px; font-weight: 500; color: #666666; }
+    .content { padding: 0 16px 16px 24px; min-height: 100vh; }
+    .input-group { max-width: 500px; margin-bottom: 24px; }
+    .input-group-header { font-weight: bold; font-size: 1em; margin-bottom: 6px; margin-top: 12px; }
+    .input-group-header-hint { font-weight: normal; display: inline; margin-left: 12px; font-size: 12px; color: #656795; color: var(--hint-color); }
+    .panel-content-hint { font-weight: normal; margin-left: 12px; font-size: 12px; color: #656795; color: var(--hint-color); margin-top: 8px; }
+    .row { margin-top: 0; margin-bottom: 0; min-height: 26px; line-height: 26px; }
+    .row > label { vertical-align: middle; }
+    .dir-path { padding-left: 4px; font-size: 11px; cursor: pointer; }
+    .dir-path:hover { color: #0f5db9; }
+    .separator { height: 1px; border-top: 1px solid var(--border-color); margin: 4px 8px; }
+    label { display: inline-block; font-size: 13px; margin-bottom: 5px; white-space: pre-wrap; }
+    input[type="radio"], input[type="checkbox"] { margin: 4px 0 0; line-height: normal; }
+    input[type="search"], input[type="text"], input[type="number"], textarea { -webkit-user-select: text; cursor: text; }
+    input:not([type="range"]):not([type="color"]) { outline: none; border: 1px solid rgba(136, 136, 136, 0.7); }
+    input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus { border-radius: 1px; box-shadow: 0 0 0 1px rgba(116, 180, 255, 0.7); border-color: rgb(122, 167, 221) !important; }
+    .form-control { display: inline-block; width: 100%; min-height: 25px; padding: 5px 10px; font-size: 13px; line-height: 1.6; background-color: #fff; border: 1px solid #ddd; border-radius: 4px; outline: none; }
+    .form-control:focus { border-color: #6db3fd; box-shadow: 3px 3px 0 #6db3fd, -3px -3px 0 #6db3fd, -3px 3px 0 #6db3fd, 3px -3px 0 #6db3fd; }
+    .search-input { width: 100%; min-height: 18px; padding: 5px 10px; line-height: 1.2; border: 1px solid var(--border-color); border-radius: 4px; outline: 0; font-size: 12px; }
+    textarea { height: auto; background: var(--bg-color); }
+    select { background: var(--bg-color); font-size: 0.9rem; padding-top: 1px; padding-bottom: 2px; vertical-align: baseline; min-width: 80%; }
+    table { width: 100%; border: 0; border-collapse: separate; font-size: 12px; text-align: left; }
+    thead { background-color: #f5f5f4; }
+    tbody { background-color: #fff; }
+    th { font-weight: normal; border-right: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+    td, th { padding: 2px 15px; }
+    .label-input-group tbody, tr, tr:active { background: transparent; color: inherit !important; }
+    .label-input-group td { line-height: 24px; border: none !important; padding: 0; }
+    .label-input-group td:first-child { padding-left: 16px; }
+    .btn { display: inline-block; padding: 3px 8px; margin-bottom: 0; font-size: 12px; line-height: 1.4; text-align: center; white-space: nowrap; vertical-align: middle; cursor: default; background-image: none; border: 1px solid transparent; border-radius: 4px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06); }
+    .btn-default { color: #333; border-top-color: #c2c0c2; border-right-color: #c2c0c2; border-bottom-color: #a19fa1; border-left-color: #c2c0c2; background-color: #fcfcfc; background-image: linear-gradient(to bottom, #fcfcfc 0%, #f1f1f1 100%); }
+    .btn-primary, .btn-positive, .btn-negative, .btn-warning { color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1); }
+    .btn-primary { border-color: #388df8; border-bottom-color: #0866dc; background-color: #6eb4f7; background-image: linear-gradient(to bottom, #6eb4f7 0%, #1a82fb 100%); }
+    .btn-group { position: relative; display: inline-block; vertical-align: middle; }
+    .btn-group .btn { position: relative; float: left; }
+    .btn-group .active { color: #fff; border: 1px solid transparent; background-color: #6d6c6d; background-image: none; }
+    .dropdown-menu { display: none; position: absolute; z-index: 99; background: var(--bg-color); padding: 5px 0; margin-top: 2px; border: 1px solid #ccc; font-size: 0.9rem; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175); border-radius: 4px; }
+    .dropdown-menu li { list-style-type: none; padding: 2px 12px 2px 16px; }
+    .dropdown-menu li:hover { background: #1d74e9; color: #fff; }
+
+    /* 模拟 electron.css（同样加载在主题 CSS 之后） */
+    html, body { color: var(--text-color); }
+    .window-header { z-index: 3; display: flex; height: 56px; background-color: var(--bg-color); box-shadow: 0 1px 0 rgba(12, 13, 14, 0.08), 0 1px 3px rgba(12, 13, 14, 0.08), 0 4px 20px rgba(12, 13, 14, 0.035), 0 1px 1px rgba(12, 13, 14, 0.025); }
+    .window-header h2 { margin: 0 auto auto 35px; line-height: 56px; font-weight: normal; padding: 0; font-size: 16px; border: none; }
+    .window-header-content { flex: 1; }
+    .window-header button { border: 0; background: transparent; }
+    .window-header button:hover { color: var(--primary-color); }
+    .content h3 { margin-top: 56px; margin-bottom: 28px; font-size: 24px; cursor: default; }
+    .pane { border-left: 0; }
+    .content table, .content tr { background: transparent !important; }
+    .nav-group-item { padding: 6px 8px 6px 11px; border-radius: 2px; margin: 2px 0; }
+    .nav-group-item.active { background: var(--active-file-bg-color); color: var(--active-file-text-color); }
+    .btn-default, .btn-primary { border-radius: 0; padding: 6px 12px; border: 1px solid #bbb; background: transparent; box-shadow: none; margin-top: 4px; margin-bottom: 4px; }
+    input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus { animation: none; }
+    select { padding-top: 1px; padding-bottom: 2px; }
+    .modal-content { background-color: var(--bg-color); }
+    select:hover { opacity: 0.9; }
+
+    /* 隐藏组件的模拟默认样式 */
+    .ty-tooltip { background: hsl(0, 0%, 95%); color: hsl(0, 0%, 20%); border: 1px solid hsla(0, 0%, 0%, 0.1); padding: 5px 8px; border-radius: 2px; }
+    .input-autocomplete { background: white; color: #555; border-radius: 4px; }
+    .input-autocomplete-row.active { background: rgb(222, 235, 255); }
+    .warning-panel { background: rgb(255 229 0 / 25%); padding: 2px 8px; border-radius: 4px; }
+  </style>
+</head>
+<body class="light">
+  <div class="window">
+    <header class="window-header">
+      <div class="window-header-content">
+        <div class="window-header-title"><h2>Preferences</h2></div>
+      </div>
+    </header>
+    <div class="window-content">
+      <div class="pane-group">
+        <div class="pane-sm sidebar">
+          <ul class="list-group">
+            <li class="list-group-header"><input class="search-input" type="search" placeholder="Search"></li>
+            <li class="list-group-content">
+              <span class="nav-group-item active">General</span>
+              <span class="nav-group-item">Editor</span>
+              <span class="nav-group-item">Image</span>
+              <span class="nav-group-item">Export</span>
+              <span class="nav-group-item">Themes</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pane">
+          <div class="content">
+            <h3>General</h3>
+            <div class="input-group">
+              <div class="input-group-header">Startup Options <span class="input-group-header-hint">打开 Typora 时的行为</span></div>
+              <div class="row"><select><option>Open new file</option><option>Reopen last closed</option></select></div>
+            </div>
+            <div class="input-group">
+              <div class="input-group-header">Default Folder</div>
+              <div class="row"><input class="form-control" type="text" value="D:\FLOWERSINK"></div>
+              <div class="dir-path">D:\FLOWERSINK\typora-theme-flowerink</div>
+              <div class="panel-content-hint">新文件默认保存位置。</div>
+            </div>
+            <div class="input-group">
+              <div class="input-group-header">Auto Save</div>
+              <div class="row"><label><input type="checkbox" checked> 自动保存已修改的文件</label></div>
+            </div>
+            <div class="separator"></div>
+            <table class="label-input-group">
+              <tbody>
+                <tr><td>Font</td><td><input class="form-control" type="text" value="Flowerink 默认字体"></td></tr>
+                <tr><td>Count</td><td><input class="form-control" type="number" value="20"></td></tr>
+              </tbody>
+            </table>
+            <div class="row" style="margin-top:16px">
+              <button class="btn btn-default">Export Config</button>
+              <button class="btn btn-primary">Update Theme</button>
+            </div>
+            <div class="warning-panel" style="margin-top:16px">这是一条警告提示，用来检查警示底色。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="preview-hidden-components" style="display:none">
+    <div class="modal-content">设置页对话框</div>
+    <span class="ty-tooltip">设置页悬停提示</span>
+    <div class="input-autocomplete"><div class="input-autocomplete-row">候选一</div><div class="input-autocomplete-row active">候选二</div></div>
+    <div class="dropdown-menu shown" style="display:block"><li>下拉项</li></div>
+  </div>
+</body>
+</html>

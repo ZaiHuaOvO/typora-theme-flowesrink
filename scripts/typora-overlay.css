@@ -1,7 +1,8 @@
 /* ===================================
    Typora 适配层（本仓库维护，不随主站同步覆盖）
    生成脚本已把主站 markdown-zaihua.css 的 #currentAnchor 映射成 #write；
-   这里只补 Typora 编辑器特有的 DOM、外壳变量与冲突重置。
+   这里只补 Typora 编辑器特有的 DOM、外壳变量、应用壳（侧栏 / 菜单 / 设置页）
+   与冲突重置。
    =================================== */
 
 /* ── Typora 外壳变量：全部指向主站 token ── */
@@ -11,7 +12,7 @@
   --select-text-bg-color: var(--fi-selection-bg);
   --select-text-font-color: var(--fi-selection-text);
   --monospace: var(--fi-font-mono);
-  --side-bar-bg-color: var(--fi-surface);
+  --side-bar-bg-color: var(--fi-shell-bg);
   --control-text-color: var(--fi-text-caption);
   --control-text-hover-color: var(--fi-text);
   --window-border: 1px solid var(--fi-border);
@@ -19,11 +20,24 @@
   --active-file-text-color: var(--fi-primary);
   --active-file-border-color: var(--fi-primary);
   --item-hover-bg-color: var(--fi-surface-soft);
+  --item-hover-bg-color: color-mix(in srgb, var(--fi-primary) 10%, transparent);
   --item-hover-text-color: var(--fi-text);
   --primary-color: var(--fi-primary);
   --primary-btn-border-color: var(--fi-primary);
   --primary-btn-text-color: var(--fi-text-inverse);
   --search-select-bg-color: var(--fi-highlight-bg);
+  --border-color: var(--fi-border);
+  --hint-color: var(--fi-text-caption);
+  --rawblock-edit-panel-bd: var(--fi-surface-soft);
+  --active-toggle-btn-color: var(--fi-border-strong);
+  --panel-border-color: var(--fi-border);
+  --meta-content-color: var(--fi-text-caption);
+  --md-char-color: var(--fi-text-muted);
+  --focus-ring-color: var(--fi-primary-outline);
+
+  /* 侧栏 / 外壳底色：在页面底上轻度调入品牌色，明暗两套都成立 */
+  --fi-shell-bg: var(--fi-bg-soft);
+  --fi-shell-bg: color-mix(in srgb, var(--fi-primary) 6%, var(--fi-bg-page));
 }
 
 html {
@@ -32,6 +46,13 @@ html {
   color: var(--fi-text);
   font-family: var(--fi-font-base);
   -webkit-font-smoothing: antialiased;
+}
+
+/* html body 用来压过设置页后加载的 Preferences body 规则 */
+html body {
+  background-color: var(--fi-bg-page);
+  color: var(--fi-text);
+  font-family: var(--fi-font-base);
 }
 
 body {
@@ -58,9 +79,743 @@ body {
   outline: none;
 }
 
+/* ═══════════════════════════════════════
+   应用外壳（顶栏 / 侧栏 / 菜单 / 弹窗 / 状态栏）
+   ═══════════════════════════════════════ */
+
+/* ── 顶栏与标题栏（仅非原生窗口模式可见；Windows 原生标题栏与菜单栏由系统绘制） ── */
+header {
+  background-color: var(--fi-header-bg);
+  color: var(--fi-text);
+}
+
+body:not(.native-window) header {
+  box-shadow: inset 0 -1px 0 var(--fi-border);
+}
+
+#top-titlebar {
+  background-color: var(--fi-header-bg);
+  color: var(--fi-text);
+}
+
+#top-titlebar .title-text {
+  color: var(--fi-text-caption);
+}
+
+html body #top-titlebar .toolbar-icon.btn:hover {
+  background-color: var(--item-hover-bg-color);
+  color: var(--fi-text);
+}
+
+html body #top-titlebar #w-close:hover {
+  background-color: var(--fi-danger);
+  color: var(--fi-text-inverse);
+}
+
 /* ── 侧栏 ── */
 #typora-sidebar {
-  color: var(--text-color);
+  background-color: var(--fi-shell-bg);
+  border-right: 1px solid var(--fi-border);
+  color: var(--fi-text);
+}
+
+#typora-sidebar .info-panel-tab {
+  color: var(--fi-text-caption);
+}
+
+#typora-sidebar .info-panel-tab:hover {
+  color: var(--fi-text);
+}
+
+.active-tab-files #info-panel-tab-file,
+.active-tab-outline #info-panel-tab-outline,
+.ty-show-search #info-panel-tab-search {
+  color: var(--fi-primary);
+}
+
+#typora-sidebar .sidebar-tabs,
+#typora-sidebar .ty-sidebar-search-panel {
+  border-bottom-color: var(--fi-border);
+}
+
+#typora-sidebar .sidebar-tab {
+  color: var(--fi-text-caption);
+}
+
+#typora-sidebar .sidebar-tab.active {
+  color: var(--fi-primary);
+  font-weight: 600;
+}
+
+#typora-sidebar .sidebar-tab-btn:hover {
+  color: var(--fi-primary);
+}
+
+/* 文件树 / 文件列表 / 大纲 / 搜索结果 */
+#typora-sidebar .file-list-item:hover:not(.active):not(.select) {
+  background-color: var(--item-hover-bg-color);
+}
+
+#typora-sidebar .file-tree-node:not(.active):hover > .file-node-background {
+  background-color: var(--item-hover-bg-color);
+}
+
+#typora-sidebar .file-node-content:hover {
+  color: var(--fi-text);
+}
+
+#typora-sidebar .outline-item {
+  color: var(--fi-text-caption);
+}
+
+#typora-sidebar .outline-item:hover {
+  color: var(--fi-text);
+}
+
+#typora-sidebar .outline-item.select {
+  color: var(--fi-primary);
+}
+
+#typora-sidebar .ty-search-item-summary,
+#typora-sidebar .ty-search-item-line {
+  color: var(--fi-text-caption);
+}
+
+#typora-sidebar .ty-search-item-line:hover {
+  color: var(--fi-text);
+}
+
+/* 侧栏搜索框 */
+#file-library-search-input {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 8px;
+  padding-left: 10px;
+  font-family: inherit;
+  outline: none;
+}
+
+#file-library-search-input::placeholder {
+  color: var(--fi-text-caption);
+}
+
+#file-library-search-input:focus {
+  border-color: var(--fi-primary);
+}
+
+.ty-sidebar-search-panel .searchpanel-search-option-btn,
+#md-searchpanel .searchpanel-search-option-btn {
+  background-color: var(--fi-surface);
+  border-color: var(--fi-border);
+  color: var(--fi-text-caption);
+}
+
+.ty-sidebar-search-panel .searchpanel-search-option-btn.select,
+.ty-sidebar-search-panel .searchpanel-search-option-btn:hover,
+#md-searchpanel .searchpanel-search-option-btn.active {
+  background-color: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+}
+
+/* 侧栏底栏 */
+.sidebar-footer {
+  border-top-color: var(--fi-border);
+  color: var(--fi-text-caption);
+}
+
+.sidebar-footer-item {
+  color: var(--fi-text-caption);
+}
+
+.sidebar-footer-item:hover,
+.footer-item:hover {
+  background-color: var(--item-hover-bg-color);
+  color: var(--item-hover-text-color);
+}
+
+html body #typora-sidebar-resizer:not(.dragging) .typora-sidebar-resizer-bar:hover {
+  background-color: var(--fi-primary);
+}
+
+/* 侧栏内空状态提示 */
+#file-library-tree:empty::after,
+#file-library-list-children:empty::after,
+#outline-content:empty::after {
+  color: var(--fi-text-caption);
+}
+
+/* ── 底部状态栏 ── */
+html body footer.ty-footer {
+  background-color: var(--fi-header-bg);
+  border-top: 1px solid var(--fi-border);
+  color: var(--fi-text-caption);
+}
+
+html body.pin-outline footer.ty-footer {
+  background-color: transparent;
+  border-top: 0 !important;
+}
+
+html body .typora-sourceview-on #toggle-sourceview-btn {
+  background-color: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+  border-radius: 6px;
+}
+
+/* ── 文内查找 / 替换条 ── */
+#md-searchpanel {
+  background-color: var(--fi-header-bg);
+  color: var(--fi-text);
+  border-bottom: 1px solid var(--fi-border);
+  box-shadow: var(--fi-shadow-soft);
+}
+
+#md-searchpanel input {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 6px;
+  padding: 0 8px;
+  font-family: inherit;
+  outline: none;
+}
+
+#md-searchpanel input:focus {
+  border-color: var(--fi-primary);
+}
+
+#md-searchpanel input::placeholder {
+  color: var(--fi-text-caption);
+}
+
+#md-searchpanel .btn {
+  border-radius: 6px;
+}
+
+html body #searchpanel-msg {
+  color: var(--fi-text-caption);
+  background-color: var(--fi-surface-soft);
+  border: 1px solid var(--fi-border);
+}
+
+/* ── 顶部通知条 ── */
+html body .md-notification-container {
+  box-shadow: none;
+}
+
+html body #md-notification {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 10px;
+  box-shadow: var(--fi-shadow);
+}
+
+/* ── 对话框 / 弹窗 ── */
+html body .modal-content {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 12px;
+  box-shadow: var(--fi-shadow-hover);
+}
+
+html body .modal-backdrop {
+  background-color: var(--fi-mask);
+  opacity: 0.85;
+}
+
+html body .modal-backdrop.in {
+  background-color: var(--fi-mask);
+}
+
+html body .modal-header .close {
+  color: var(--fi-text-caption);
+  text-shadow: none;
+}
+
+html body .modal-title {
+  color: var(--fi-text-heading);
+}
+
+/* ── 按钮与表单控件 ── */
+html body .btn-default {
+  background-color: var(--fi-surface-soft);
+  background-image: none;
+  border: 1px solid var(--fi-border);
+  border-radius: 8px;
+  color: var(--fi-text);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+html body .btn-default:hover,
+html body .btn-default:focus,
+html body .btn-default:active,
+html body .btn-default.active,
+html body .open > .dropdown-toggle.btn-default {
+  background-color: var(--fi-highlight-bg);
+  border-color: var(--fi-border-strong);
+  color: var(--fi-text);
+  box-shadow: none;
+}
+
+html body .btn-primary {
+  background-color: var(--fi-primary);
+  background-image: none;
+  border: 1px solid var(--fi-primary);
+  border-radius: 8px;
+  color: var(--fi-text-inverse);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+html body .btn-primary:hover,
+html body .btn-primary:focus,
+html body .btn-primary:active,
+html body .btn-primary.active {
+  background-color: var(--fi-primary-hover);
+  border-color: var(--fi-primary-hover);
+  color: var(--fi-text-inverse);
+  box-shadow: none;
+}
+
+html body .btn-positive {
+  background-color: var(--fi-success);
+  border-color: var(--fi-success);
+  color: var(--fi-text-inverse);
+  background-image: none;
+  text-shadow: none;
+}
+
+html body .btn-negative {
+  background-color: var(--fi-danger);
+  border-color: var(--fi-danger);
+  color: var(--fi-text-inverse);
+  background-image: none;
+  text-shadow: none;
+}
+
+html body .btn-warning {
+  background-color: var(--fi-warning);
+  border-color: var(--fi-warning);
+  color: var(--fi-text-inverse);
+  background-image: none;
+  text-shadow: none;
+}
+
+html body .btn-group .btn + .btn {
+  border-left-color: var(--fi-border);
+}
+
+html body .btn-group .active {
+  background-color: var(--fi-primary);
+  border-color: var(--fi-primary);
+  color: var(--fi-text-inverse);
+  background-image: none;
+}
+
+html body .form-control {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+html body .form-control:focus {
+  border-color: var(--fi-primary) !important;
+  box-shadow: 0 0 0 3px var(--fi-primary-outline);
+}
+
+html body input[type="checkbox"],
+html body input[type="radio"] {
+  accent-color: var(--fi-primary);
+}
+
+/* ── 下拉菜单 / 右键菜单 / 自动补全 ── */
+html body .dropdown-menu,
+html body .context-menu,
+html body .auto-suggest-container {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 10px;
+  box-shadow: var(--fi-shadow);
+}
+
+html body .dropdown-menu > li > a,
+html body .context-menu > li > a {
+  color: var(--fi-text);
+}
+
+html body .dropdown-menu > li > a:hover,
+html body .dropdown-menu > li > a:focus,
+html body .context-menu.dropdown-menu > li > a:focus {
+  background-color: var(--item-hover-bg-color);
+  color: var(--item-hover-text-color);
+}
+
+html body .dropdown-menu > .active > a,
+html body .dropdown-menu > .active > a:hover,
+html body .dropdown-menu > .active > a:focus {
+  background-color: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+}
+
+html body .dropdown-menu li:hover {
+  background-color: var(--item-hover-bg-color);
+  color: var(--item-hover-text-color);
+}
+
+html body .dropdown-menu .divider {
+  border-top-color: var(--fi-border);
+}
+
+html body #toc-dropmenu {
+  background-color: var(--fi-bg-page);
+  border-left: 1px solid var(--fi-border);
+  box-shadow: var(--fi-shadow);
+}
+
+/* ── 悬停提示 ── */
+html body .ty-tooltip {
+  background: var(--fi-tip-bg);
+  color: var(--fi-tip-fg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: var(--fi-shadow);
+}
+
+/* ── 大菜单（汉堡菜单，非原生窗口模式） ── */
+html body .megamenu-menu {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border-right: 1px solid var(--fi-border);
+  box-shadow: var(--fi-shadow);
+}
+
+html body .megamenu-menu-header {
+  border-bottom-color: var(--fi-border);
+  color: var(--fi-text);
+}
+
+html body .megamenu-menu-header:hover,
+html body .megamenu-menu-header:focus {
+  color: var(--fi-primary);
+}
+
+html body #megamenu-menu-header-title {
+  color: var(--fi-text-heading);
+}
+
+html body #megamenu-back-btn {
+  color: var(--fi-primary);
+  border-color: var(--fi-border);
+  border-radius: 8px;
+}
+
+html body .megamenu-menu-list li a {
+  color: var(--fi-text-caption);
+}
+
+html body .megamenu-menu-list li a.active,
+html body .megamenu-menu-list:not(.saved) li a:hover {
+  background-color: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+}
+
+html body .megamenu-content {
+  background: var(--fi-bg-page);
+  color: var(--fi-text);
+}
+
+html body .megamenu-menu-section {
+  background: var(--fi-bg-page);
+}
+
+html body.megamenu-opened header {
+  background-image: none;
+  background-color: var(--fi-header-bg);
+}
+
+html body .megamenu-menu-panel .btn {
+  border: 1px solid var(--fi-border);
+  background-color: var(--fi-surface-soft);
+  color: var(--fi-text);
+}
+
+html body .megamenu-menu-panel .btn:hover {
+  background-color: var(--fi-highlight-bg);
+  color: var(--fi-text);
+}
+
+/* ── 源码模式：与主站代码块共用同一块深色面板配色 ── */
+#typora-source {
+  background-color: var(--fi-code-bg);
+  color: var(--fi-code-fg);
+}
+
+#typora-source .CodeMirror {
+  background: transparent;
+  color: var(--fi-code-fg);
+  font-family: var(--fi-font-mono);
+  font-size: 0.9rem;
+}
+
+#typora-source .CodeMirror-gutters {
+  background: transparent;
+  border-right: 0;
+}
+
+#typora-source .CodeMirror-linenumber {
+  color: var(--fi-code-lang);
+}
+
+#typora-source .CodeMirror-selected {
+  background: var(--fi-highlight-bg);
+}
+
+#typora-source .CodeMirror-activeline-background {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#typora-source .cm-s-inner .cm-header,
+#typora-source .cm-s-inner .cm-quote {
+  color: #c2cf8a;
+}
+
+#typora-source .cm-s-inner .cm-hr {
+  color: rgba(244, 237, 230, 0.45);
+}
+
+/* ═══════════════════════════════════════
+   设置页（Preferences / Local Setting）
+   Typora 的主题 CSS 先于 Preferences.css 加载，
+   用 html body .window 前缀提高优先级，压过硬编码的浅色样式。
+   ═══════════════════════════════════════ */
+html body .window {
+  background-color: var(--fi-bg-page);
+  color: var(--fi-text);
+  font-family: var(--fi-font-base);
+}
+
+html body .window .window-header {
+  background-color: var(--fi-header-bg);
+  color: var(--fi-text);
+  border-bottom: 1px solid var(--fi-border);
+  box-shadow: none;
+}
+
+html body .window .window-header h2 {
+  color: var(--fi-text-heading);
+  font-weight: 600;
+}
+
+html body .window .window-header button:hover {
+  color: var(--fi-primary);
+}
+
+html body .window .window-content,
+html body .window .pane-group {
+  background-color: var(--fi-bg-page);
+}
+
+html body .window .pane {
+  border-left-color: var(--fi-border);
+}
+
+html body .window .sidebar {
+  background-color: var(--fi-shell-bg);
+  border-right: 1px solid var(--fi-border);
+}
+
+html body .window .list-group-header {
+  border-bottom: 1px solid var(--fi-border);
+}
+
+html body .window .list-group-item {
+  color: var(--fi-text);
+  border-top-color: var(--fi-border);
+}
+
+html body .window .list-group-item.active,
+html body .window .list-group-item.selected {
+  background-color: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+}
+
+html body .window .nav-group-item {
+  color: var(--fi-text-caption);
+  border-radius: 8px;
+}
+
+html body .window .nav-group-item:hover {
+  background: var(--item-hover-bg-color);
+  color: var(--fi-text);
+}
+
+html body .window .nav-group-item.active,
+html body .window .nav-group-item:active {
+  background: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+  font-weight: 600;
+}
+
+html body .window .nav-group-title {
+  color: var(--fi-text-caption);
+}
+
+html body .window .content {
+  color: var(--fi-text);
+}
+
+html body .window .content h1,
+html body .window .content h2,
+html body .window .content h3,
+html body .window .content h4,
+html body .window .content h5,
+html body .window .content h6 {
+  color: var(--fi-text-heading);
+  font-family: var(--fi-font-base);
+}
+
+html body .window .search-input {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 8px;
+}
+
+html body .window .search-input::placeholder {
+  color: var(--fi-text-caption);
+}
+
+html body .window .search-input:focus {
+  border-color: var(--fi-primary) !important;
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px var(--fi-primary-outline);
+  animation: none;
+}
+
+html body .window input[type="text"],
+html body .window input[type="search"],
+html body .window input[type="number"],
+html body .window textarea {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 8px;
+}
+
+html body .window input[type="text"]:focus,
+html body .window input[type="search"]:focus,
+html body .window input[type="number"]:focus,
+html body .window textarea:focus {
+  border-color: var(--fi-primary) !important;
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px var(--fi-primary-outline);
+  animation: none;
+}
+
+html body .window select {
+  background-color: var(--fi-surface);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+
+html body .window hr {
+  border-bottom-color: var(--fi-border);
+}
+
+html body .window thead {
+  background-color: var(--fi-surface-soft);
+}
+
+html body .window tbody {
+  background-color: transparent;
+}
+
+html body .window .table-striped tr:nth-child(even) {
+  background-color: var(--fi-surface-soft);
+}
+
+html body .window th,
+html body .window td {
+  border-color: var(--fi-border);
+}
+
+html body .window .dir-path {
+  color: var(--fi-text-caption);
+}
+
+html body .window .dir-path:hover {
+  color: var(--fi-primary);
+}
+
+html body .window .separator {
+  border-top-color: var(--fi-border);
+}
+
+html body .window .toolbar {
+  background-color: var(--fi-header-bg);
+  background-image: none;
+  box-shadow: none;
+  border-color: var(--fi-border);
+  color: var(--fi-text);
+}
+
+html body .warning-panel {
+  background: var(--fi-warning-bg);
+  color: var(--fi-warning);
+}
+
+html body .input-autocomplete {
+  background-color: var(--fi-surface);
+  border: 1px solid var(--fi-border);
+  box-shadow: var(--fi-shadow);
+}
+
+html body .input-autocomplete-row {
+  color: var(--fi-text);
+}
+
+html body .input-autocomplete-row:hover {
+  background: var(--item-hover-bg-color);
+}
+
+html body .input-autocomplete-row.active {
+  background: var(--fi-highlight-bg);
+  color: var(--fi-primary);
+}
+
+html body .search-hit,
+html body .content tr.search-hit {
+  background: var(--fi-highlight-bg) !important;
+}
+
+html body .window .export-detail {
+  background: var(--fi-surface-soft);
+  color: var(--fi-text);
+  border: 1px solid var(--fi-border);
+}
+
+html body .window .row.on-error {
+  color: var(--fi-danger);
+}
+
+html body .window input[type="text"].on-error {
+  border-color: var(--fi-danger) !important;
+}
+
+html body .window .ty-tooltip {
+  background: var(--fi-tip-bg);
+  color: var(--fi-tip-fg);
+  border-color: transparent;
+  box-shadow: var(--fi-shadow);
 }
 
 /* ── 滚动条（对齐主站 styles.css） ── */
