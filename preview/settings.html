@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flowerink for Typora — settings preview</title>
+  <title>Flowersink for Typora — settings preview</title>
   <!-- 模拟 setting.html 的加载顺序：内联默认变量 → 主题 CSS → Preferences.css → electron.css -->
   <style>:root{--bg-color:#fff;--primary-color:#428bca;--monospace:"Lucida Console",Consolas,"Courier",monospace;--text-color:#333333;--active-file-bg-color:#eee;--active-file-text-color:inherit;--item-hover-bg-color:rgba(229, 229, 229, 0.59);--item-hover-text-color:inherit}</style>
-  <link rel="stylesheet" href="../flowerink.css" id="theme">
+  <link rel="stylesheet" href="../flowersink.css" id="theme">
   <script>
     if (new URLSearchParams(location.search).get('theme') === 'dark') {
-      document.getElementById('theme').href = '../flowerink-dark.css';
+      document.getElementById('theme').href = '../flowersink-dark.css';
       document.documentElement.dataset.previewTheme = 'dark';
     }
   </script>
@@ -129,7 +129,7 @@
             <div class="input-group">
               <div class="input-group-header">Default Folder</div>
               <div class="row"><input class="form-control" type="text" value="D:\FLOWERSINK"></div>
-              <div class="dir-path">D:\FLOWERSINK\typora-theme-flowerink</div>
+              <div class="dir-path">D:\FLOWERSINK\typora-theme-flowesrink</div>
               <div class="panel-content-hint">新文件默认保存位置。</div>
             </div>
             <div class="input-group">
@@ -139,7 +139,7 @@
             <div class="separator"></div>
             <table class="label-input-group">
               <tbody>
-                <tr><td>Font</td><td><input class="form-control" type="text" value="Flowerink 默认字体"></td></tr>
+                <tr><td>Font</td><td><input class="form-control" type="text" value="Flowersink 默认字体"></td></tr>
                 <tr><td>Count</td><td><input class="form-control" type="number" value="20"></td></tr>
               </tbody>
             </table>

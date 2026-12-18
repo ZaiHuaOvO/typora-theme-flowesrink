@@ -31,11 +31,11 @@ if ($Link) {
 if ($Commit -or $Push) {
   Push-Location $repoRoot
   try {
-    $status = git status --porcelain -- flowerink.css flowerink-dark.css flowerink
+    $status = git status --porcelain -- flowersink.css flowersink-dark.css flowersink
     if ($status) {
       $sha = "unknown"
       try { $sha = (git -C $Source rev-parse --short HEAD).Trim() } catch {}
-      git add flowerink.css flowerink-dark.css flowerink
+      git add flowersink.css flowersink-dark.css flowersink
       git commit -m "chore(theme): sync from FlowersInkV2@$sha"
     } else {
       Write-Host "Theme files already match the last commit."

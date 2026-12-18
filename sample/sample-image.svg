@@ -8,6 +8,6 @@
   <rect width="960" height="540" fill="url(#bg)"/>
   <circle cx="140" cy="420" r="160" fill="#fff8f3" fill-opacity="0.08"/>
   <circle cx="820" cy="120" r="110" fill="#fff8f3" fill-opacity="0.1"/>
-  <text x="480" y="270" text-anchor="middle" fill="#fff8f3" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="600">Flowerink</text>
+  <text x="480" y="270" text-anchor="middle" fill="#fff8f3" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="600">Flowersink</text>
   <text x="480" y="330" text-anchor="middle" fill="#fff8f3" fill-opacity="0.75" font-family="Segoe UI, Arial, sans-serif" font-size="24" letter-spacing="6">MARKDOWN THEME</text>
 </svg>

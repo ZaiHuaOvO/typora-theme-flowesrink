@@ -1,5 +1,5 @@
 ---
-title: Flowerink Typora 主题样张
+title: Flowersink Typora 主题样张
 date: 2026-12-18
 tags: [typora, 主题, 花墨]
 ---
@@ -8,7 +8,7 @@ tags: [typora, 主题, 花墨]
 
 # 一级标题：花墨 Typora 主题
 
-这是正文段落，用来检查 **加粗**、*斜体*、`行内代码`、[链接](#) 与 <kbd>Ctrl</kbd> + <kbd>S</kbd> 的显示效果。中英文混排：Flowerink Theme 2026。
+这是正文段落，用来检查 **加粗**、*斜体*、`行内代码`、[链接](#) 与 <kbd>Ctrl</kbd> + <kbd>S</kbd> 的显示效果。中英文混排：Flowersink Theme 2026。
 
 > 引用块：花墨的正文排版由 `markdown-zaihua.css` 统一负责。
 >
@@ -52,7 +52,7 @@ export function greet(name: string): string {
 
 ### 图片
 
-![Flowerink 样张占位图](./sample-image.svg)
+![Flowersink 样张占位图](./sample-image.svg)
 > 照片说明：图片后紧跟的引用块会显示为居中图注。
 
 ### 推荐卡片

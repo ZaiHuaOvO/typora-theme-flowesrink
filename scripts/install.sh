@@ -32,30 +32,32 @@ if [ -z "$THEMES_DIR" ]; then
   esac
 fi
 
-for file in flowerink.css flowerink-dark.css; do
+for file in flowersink.css flowersink-dark.css; do
   if [ ! -f "$REPO_ROOT/$file" ]; then
     echo "Missing $file; run scripts/sync.ps1 or scripts/build-theme.mjs first." >&2
     exit 1
   fi
 done
-if [ ! -d "$REPO_ROOT/flowerink" ]; then
-  echo "Missing flowerink/ asset folder; run scripts/sync.ps1 or scripts/build-theme.mjs first." >&2
+if [ ! -d "$REPO_ROOT/flowersink" ]; then
+  echo "Missing flowersink/ asset folder; run scripts/sync.ps1 or scripts/build-theme.mjs first." >&2
   exit 1
 fi
 
 mkdir -p "$THEMES_DIR"
 
 if [ "$LINK" -eq 1 ]; then
-  ln -sfn "$REPO_ROOT/flowerink.css" "$THEMES_DIR/flowerink.css"
-  ln -sfn "$REPO_ROOT/flowerink-dark.css" "$THEMES_DIR/flowerink-dark.css"
-  rm -rf "$THEMES_DIR/flowerink"
-  ln -s "$REPO_ROOT/flowerink" "$THEMES_DIR/flowerink"
-  echo "Linked Flowerink themes into $THEMES_DIR"
+  ln -sfn "$REPO_ROOT/flowersink.css" "$THEMES_DIR/flowersink.css"
+  ln -sfn "$REPO_ROOT/flowersink-dark.css" "$THEMES_DIR/flowersink-dark.css"
+  rm -rf "$THEMES_DIR/flowersink"
+  ln -s "$REPO_ROOT/flowersink" "$THEMES_DIR/flowersink"
+  echo "Linked Flowersink themes into $THEMES_DIR"
 else
-  cp -f "$REPO_ROOT/flowerink.css" "$REPO_ROOT/flowerink-dark.css" "$THEMES_DIR/"
-  rm -rf "$THEMES_DIR/flowerink"
-  cp -R "$REPO_ROOT/flowerink" "$THEMES_DIR/flowerink"
-  echo "Copied flowerink.css, flowerink-dark.css and flowerink/ into $THEMES_DIR"
+  cp -f "$REPO_ROOT/flowersink.css" "$REPO_ROOT/flowersink-dark.css" "$THEMES_DIR/"
+  rm -rf "$THEMES_DIR/flowersink"
+  cp -R "$REPO_ROOT/flowersink" "$THEMES_DIR/flowersink"
+  echo "Copied flowersink.css, flowersink-dark.css and flowersink/ into $THEMES_DIR"
 fi
 
-echo "Restart Typora, then choose Flowerink (Theme) and Flowerink Dark (Dark Theme) in Preferences > Appearance."
+rm -rf "$THEMES_DIR/flowerink.css" "$THEMES_DIR/flowerink-dark.css" "$THEMES_DIR/flowerink"
+
+echo "Restart Typora, then choose Flowersink (Theme) and Flowersink Dark (Dark Theme) in Preferences > Appearance."

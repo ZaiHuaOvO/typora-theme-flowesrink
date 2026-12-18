@@ -14,9 +14,9 @@ if (-not (Test-Path -LiteralPath $ThemesDir)) {
   New-Item -ItemType Directory -Path $ThemesDir -Force | Out-Null
 }
 
-$files = @("flowerink.css", "flowerink-dark.css")
-$assetSource = Join-Path $repoRoot "flowerink"
-$assetTarget = Join-Path $ThemesDir "flowerink"
+$files = @("flowersink.css", "flowersink-dark.css")
+$assetSource = Join-Path $repoRoot "flowersink"
+$assetTarget = Join-Path $ThemesDir "flowersink"
 
 foreach ($file in $files) {
   $src = Join-Path $repoRoot $file
@@ -25,7 +25,7 @@ foreach ($file in $files) {
   }
 }
 if (-not (Test-Path -LiteralPath $assetSource)) {
-  throw "Missing flowerink/ asset folder; run scripts/sync.ps1 or scripts/build-theme.mjs first."
+  throw "Missing flowersink/ asset folder; run scripts/sync.ps1 or scripts/build-theme.mjs first."
 }
 
 function Test-ReparsePoint {
@@ -51,8 +51,8 @@ function Remove-Target {
 
 function Test-SymlinkSupport {
   param([string]$Dir)
-  $probeTarget = Join-Path $Dir ".flowerink-probe-target"
-  $probeLink = Join-Path $Dir ".flowerink-probe-link"
+  $probeTarget = Join-Path $Dir ".flowersink-probe-target"
+  $probeLink = Join-Path $Dir ".flowersink-probe-link"
   [System.IO.File]::WriteAllText($probeTarget, "probe")
   try {
     New-Item -ItemType SymbolicLink -Path $probeLink -Target $probeTarget -ErrorAction Stop | Out-Null
@@ -83,7 +83,7 @@ if ($useLink) {
   }
   Remove-Target -Path $assetTarget
   New-Item -ItemType Junction -Path $assetTarget -Target $assetSource | Out-Null
-  Write-Host "Linked Flowerink themes into $ThemesDir"
+  Write-Host "Linked Flowersink themes into $ThemesDir"
 } else {
   foreach ($file in $files) {
     $dst = Join-Path $ThemesDir $file
@@ -92,7 +92,11 @@ if ($useLink) {
   }
   Remove-Target -Path $assetTarget
   Copy-Item -LiteralPath $assetSource -Destination $assetTarget -Recurse -Force
-  Write-Host "Copied flowerink.css, flowerink-dark.css and flowerink/ into $ThemesDir"
+  Write-Host "Copied flowersink.css, flowersink-dark.css and flowersink/ into $ThemesDir"
 }
 
-Write-Host "Restart Typora, then choose Flowerink (Theme) and Flowerink Dark (Dark Theme) in Preferences > Appearance."
+foreach ($legacy in @("flowerink.css", "flowerink-dark.css", "flowerink")) {
+  Remove-Target -Path (Join-Path $ThemesDir $legacy)
+}
+
+Write-Host "Restart Typora, then choose Flowersink (Theme) and Flowersink Dark (Dark Theme) in Preferences > Appearance."

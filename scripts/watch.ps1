@@ -69,7 +69,7 @@ while ($true) {
     Start-Sleep -Milliseconds 300
     $last = Get-StyleState
     $time = Get-Date -Format "HH:mm:ss"
-    Write-Host "[$time] Change detected, rebuilding Flowerink theme..."
+    Write-Host "[$time] Change detected, rebuilding Flowersink theme..."
     Invoke-Sync
     Write-Host "[$time] Done. Restart Typora to see the update."
   }

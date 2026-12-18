@@ -1,10 +1,10 @@
-# Flowerink for Typora
+# Flowersink for Typora
 
 把花墨主站（[FlowersInkV2](https://github.com/ZaiHuaOvO/FlowersInkV2)）的 Markdown 正文样式搬到 Typora 1.x 的主题，并在主站样式变化时自动同步。
 
-- `flowerink.css`：明亮主题（Typora 的 Theme 槽位）
-- `flowerink-dark.css`：暗色主题（Typora 的 Dark Theme 槽位）
-- `flowerink/fonts/`：从主站复制的 Inter / Noto Sans SC / Noto Emoji 切片字体
+- `flowersink.css`：明亮主题（Typora 的 Theme 槽位）
+- `flowersink-dark.css`：暗色主题（Typora 的 Dark Theme 槽位）
+- `flowersink/fonts/`：从主站复制的 Inter / Noto Sans SC / Noto Emoji 切片字体
 - `scripts/typora-overlay.css`：唯一手工维护的 Typora 适配层
 - `scripts/build-theme.mjs`：从主站源码生成上面两个 CSS 与字体目录
 - `scripts/preview-server.mjs` + `preview/*.html`：浏览器无头预览（`typora.html` 正文、`components.html` 公共组件、`shell.html` 应用外壳、`settings.html` 设置页；加 `?theme=dark` 切换暗色）
@@ -16,16 +16,16 @@
 数据源只有主站仓库：`fi-tokens.css`（明暗两套 token）、`markdown-zaihua.css`（正文样式）、`markdown-components.css`（公共 Markdown 组件）、`src/assets/fonts/_sliced/`（字体）。生成脚本会：
 
 1. 提取 `:root` / `:root[data-theme='dark']` 两套 token（暗色主题会把明亮块作为结构基底再叠暗色覆盖，确保字体等非颜色 token 也在）；
-2. 提取并改写 `@font-face`，把字体复制到 `flowerink/fonts/`；
+2. 提取并改写 `@font-face`，把字体复制到 `flowersink/fonts/`；
 3. 把 `markdown-zaihua.css` 与 `markdown-components.css` 的 `#currentAnchor` 映射为 Typora 的 `#write`；
 4. 从主站 Prism 配色解析出 Typora CodeMirror 语法高亮颜色（同时覆盖代码块与源码模式）；
 5. 追加 `scripts/typora-overlay.css`（Typora 外壳、侧栏 / 菜单 / 弹窗 / 状态栏 / 设置页、CodeMirror 冲突重置、照片说明等效样式等）。
 
-`flowerink.css`、`flowerink-dark.css` 与 `flowerink/fonts/` 都是生成产物，**不要手改**；要加 Typora 专属规则，改 `scripts/typora-overlay.css`。
+`flowersink.css`、`flowersink-dark.css` 与 `flowersink/fonts/` 都是生成产物，**不要手改**；要加 Typora 专属规则，改 `scripts/typora-overlay.css`。
 
 ### 1. GitHub Actions 自动同步（仓库端）
 
-`.github/workflows/sync-from-site.yml` 每天 UTC 03:23（北京时间 11:23）拉取 `FlowersInkV2` 的 `master`，重新生成主题；有变化就以 `chore(theme): sync from FlowersInkV2@<sha>` 提交。也可以在 Actions 页面手动运行 `workflow_dispatch`。
+`.github/workflows/sync-from-site.yml` 每天 UTC 10:00（北京时间 18:00）拉取 `FlowersInkV2` 的 `master`，重新生成主题；有变化就以 `chore(theme): sync from FlowersInkV2@<sha>` 提交。也可以在 Actions 页面手动运行 `workflow_dispatch`。
 
 ### 2. 本地一次性同步（本机端）
 
@@ -59,23 +59,23 @@ powershell -ExecutionPolicy Bypass -File scripts\sync.ps1
 ## 在其他设备安装
 
 ```powershell
-git clone https://github.com/ZaiHuaOvO/typora-theme-flowerink.git typora-theme-flowerink
-cd typora-theme-flowerink
+git clone https://github.com/ZaiHuaOvO/typora-theme-flowesrink.git typora-theme-flowesrink
+cd typora-theme-flowesrink
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
 
 macOS / Linux：
 
 ```bash
-git clone https://github.com/ZaiHuaOvO/typora-theme-flowerink.git typora-theme-flowerink
-cd typora-theme-flowerink
+git clone https://github.com/ZaiHuaOvO/typora-theme-flowesrink.git typora-theme-flowesrink
+cd typora-theme-flowesrink
 ./scripts/install.sh          # 加 --link 可改为符号链接安装
 ```
 
 然后重启 Typora，在 `Preferences → Appearance` 里选择：
 
-- **Theme**：`Flowerink`
-- **Dark Theme**：`Flowerink Dark`
+- **Theme**：`Flowersink`
+- **Dark Theme**：`Flowersink Dark`
 
 注意：`install.ps1 -Link` 需要 Windows 开发者模式或管理员权限创建符号链接；不支持时会自动回退为复制。macOS 若升级到 Typora 2.0，可把同一份 CSS 包成 2.0 的主题扩展（`typora-extension.json`）。
 

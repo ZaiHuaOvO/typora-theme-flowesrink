@@ -36,5 +36,5 @@ createServer(async (req, res) => {
     res.end('Not found');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Flowerink Typora preview: http://localhost:${port}/preview/typora.html`);
+  console.log(`Flowersink Typora preview: http://localhost:${port}/preview/typora.html`);
 });
