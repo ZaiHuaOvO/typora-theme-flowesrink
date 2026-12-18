@@ -38,10 +38,10 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 **Typora / 通用 Markdown 静态图：** 用普通图片语法引用接口生成的 SVG，Typora 与主站都能渲染：
 
 ```markdown
-![GitHub 贡献热力图](https://api.flowersink.com/github/contributions.svg)
+![GitHub 贡献热力图](https://api.flowersink.com/github/heatmap)
 ```
 
-- 想固定看某一年可加 `?year=2025`，例如 `https://api.flowersink.com/github/contributions.svg?year=2025`。
+- 想固定看某一年可加 `?year=2025`，例如 `https://api.flowersink.com/github/heatmap?year=2025`。
 - 图内已含总计、月份刻度与色阶图例；宽度自动撑满版心（最大 771px），无边框阴影，透明底适配明暗主题。
 - 固定展示服务端默认配置的 GitHub 用户（`GITHUB_USERNAME`），**不接受 username 参数**；传入也会被忽略，避免公开接口被滥用。
 - Typora 里是静态图片，没有年份切换和悬停提示（Typora 主题不能执行脚本）。

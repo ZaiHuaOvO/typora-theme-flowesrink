@@ -100,7 +100,7 @@ export function greet(name: string): string {
 
 ### GitHub 贡献热力图
 
-![GitHub 贡献热力图](https://api.flowersink.com/github/contributions.svg)
+![GitHub 贡献热力图](https://api.flowersink.com/github/heatmap)
 
 ### 提示块
 
