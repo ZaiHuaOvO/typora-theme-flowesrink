@@ -43,26 +43,27 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 
 ```html
 <a class="fi-md-card" href="https://flowersink.com">
-  <img class="fi-md-card__logo" src="https://api.flowersink.com/uploads/logo.webp" alt="">
-  <span class="fi-md-card__title">花墨</span>
-  <span class="fi-md-card__desc">一句话介绍，最多显示两行。</span>
+  <img src="https://api.flowersink.com/uploads/logo.webp" alt="">
+  <b>花墨</b>
+  <small>一句话介绍，最多显示两行。</small>
 </a>
 ```
 
 **GitHub 项目（不给 logo）：**
 
 ```html
-<a class="fi-md-card fi-md-card--github" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
-  <span class="fi-md-card__title">FlowersInkV2</span>
-  <span class="fi-md-card__desc">花墨博客主站。</span>
+<a class="fi-md-card" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
+  <b>FlowersInkV2</b>
+  <small>花墨博客主站。</small>
 </a>
 ```
 
+- 子元素不用写 class：`img` 是 logo，`<b>` / `<strong>` 是标题，`<small>` 是介绍。旧的 `fi-md-card__logo` / `fi-md-card__title` / `fi-md-card__desc` 写法仍然兼容。
 - 省略 logo 时：
   - 链接以 `https://github.com/`（或 `http://github.com/`、`https://www.github.com/`）开头，自动绘制 GitHub 标记；也可以显式加 `fi-md-card--github` 类；
   - 其他链接绘制花墨默认标记（品牌渐变底 + 「花」字）。
 - 自定义 logo 加载失败时，主站会移除 `<img>` 露出上面的兜底标记（Typora 里显示破图，建议使用稳定的图片地址）。
-- `fi-md-card__desc` 可省略；只写标题时，标题与 logo 自动垂直居中。
+- `<small>` 可省略；只写标题时，标题与 logo 自动垂直居中。
 - 标题单行省略，介绍最多两行；整张卡片可点击外链（主站会自动新窗口打开）。
 
 ---
@@ -79,7 +80,7 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 ```
 
 - **1 张**：等同普通正文图片，不额外占样式。
-- **2 张**：容器宽 95%，两列等分（各 50%），保持原比例、垂直居中并排。
+- **2 张**：容器宽 95%，两列等分（各 50%），保持原比例、顶部对齐并排。
 - **≥3 张**：居中堆叠轮播（最大宽 560px，2.05:1 舞台），中央一张完整展示，左右各露两张（第二层更小更远），超过 5 张的图片在后方隐藏并参与循环。
   - 主站：点击两侧切换，点击中央放大预览（复用 ng-zorro 图片预览）；下方 `‹ 1 / N ›` 可翻页；支持键盘 `←` / `→` 翻页、`Enter` / `空格` 切换或放大（按钮语义）、触屏左右滑动。
   - Typora：只有 CSS，呈静态扇形堆叠；没有翻页和放大交互，点击图片仍走 Typora 自带预览。
@@ -90,16 +91,16 @@ Typora 主题在构建时把同一份 CSS 的 `#currentAnchor` 映射为 `#write
 
 ## 5. 模糊剧透
 
-在段落中行内包裹文字即可，建议显式带上 `tabindex="0"`（Typora 里没有 JS 补 tabindex，有它才能点击聚焦显形）：
+在段落中行内包裹文字即可，不需要手写额外属性：
 
 ```markdown
-普通文字 <span class="fi-md-spoiler" tabindex="0">被模糊的剧透内容</span> 继续文字。
+普通文字 <span class="fi-md-spoiler">被模糊的剧透内容</span> 继续文字。
 ```
 
 - 默认：细腻模糊 + 轻微淡化 + 浅色底，自动换行时每行一致（`box-decoration-break: clone`）。
 - **悬停**或**键盘聚焦**：立即显形。
-- 主站**点击**（或按 `Enter` / `空格`）：加上 `.is-revealed` 后常驻显示、可选中复制。
-- Typora 没有脚本：悬停显示，点击聚焦期间保持显示，焦点移走后恢复模糊。
+- 主站**点击**（或按 `Enter` / `空格`）：加上 `.is-revealed` 后常驻显示、可选中复制；运行时会自动补齐 `tabindex` / `role` 和键盘事件，无需手写。
+- Typora 没有脚本：悬停即可显形；如果希望在 Typora 里点击聚焦后也保持显示，可以额外加可选属性 `tabindex="0"`。
 - 长句可整段包裹，也可以在同一段里放多个剧透片段。
 
 ---

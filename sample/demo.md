@@ -58,19 +58,19 @@ export function greet(name: string): string {
 ### 推荐卡片
 
 <a class="fi-md-card" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
-  <span class="fi-md-card__title">FlowersInkV2</span>
-  <span class="fi-md-card__desc">花墨博客主站：未提供 logo 的 GitHub 链接自动绘制 GitHub 标记。</span>
+  <b>FlowersInkV2</b>
+  <small>花墨博客主站：未提供 logo 的 GitHub 链接自动绘制 GitHub 标记。</small>
 </a>
 
 <a class="fi-md-card" href="https://flowersink.com">
-  <img class="fi-md-card__logo" src="./gallery-2.svg" alt="">
-  <span class="fi-md-card__title">自定义 logo</span>
-  <span class="fi-md-card__desc">提供 logo 地址时直接显示给出的图片地址。</span>
+  <img src="./gallery-2.svg" alt="">
+  <b>自定义 logo</b>
+  <small>提供 logo 地址时直接显示给出的图片地址。</small>
 </a>
 
 <a class="fi-md-card" href="https://example.com">
-  <span class="fi-md-card__title">默认兜底标记</span>
-  <span class="fi-md-card__desc">既没有 logo、也不是 GitHub 链接时显示花墨默认标记。</span>
+  <b>默认兜底标记</b>
+  <small>既没有 logo、也不是 GitHub 链接时显示花墨默认标记。</small>
 </a>
 
 ### 多图与堆叠图片
@@ -90,7 +90,7 @@ export function greet(name: string): string {
 
 ### 模糊剧透
 
-普通文字之间可以插入 <span class="fi-md-spoiler" tabindex="0">被细腻模糊处理的剧透内容</span>，在 Typora 里悬停或点击聚焦即可显形。
+普通文字之间可以插入 <span class="fi-md-spoiler">被细腻模糊处理的剧透内容</span>，悬停即可显形（在 Typora 里如需点击聚焦后保持显示，可额外加上 tabindex="0"）。
 
 ### 提示块
 
