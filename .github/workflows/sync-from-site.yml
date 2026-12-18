@@ -1,0 +1,49 @@
+name: Sync theme from FlowersInkV2
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout theme repo
+        uses: actions/checkout@v4
+        with:
+          path: theme
+
+      - name: Checkout FlowersInkV2
+        uses: actions/checkout@v4
+        with:
+          repository: ZaiHuaOvO/FlowersInkV2
+          ref: master
+          path: FlowersInkV2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build themes
+        id: build
+        run: |
+          node theme/scripts/build-theme.mjs --source FlowersInkV2
+          echo "site_sha=$(git -C FlowersInkV2 rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push if changed
+        working-directory: theme
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A flowerink.css flowerink-dark.css flowerink
+          if git diff --cached --quiet; then
+            echo "Theme is already up to date."
+            exit 0
+          fi
+          git commit -m "chore(theme): sync from FlowersInkV2@${{ steps.build.outputs.site_sha }}"
+          git push

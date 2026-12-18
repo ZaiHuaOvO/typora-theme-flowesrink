@@ -1,0 +1,6 @@
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+flowerink.css linguist-generated=true
+flowerink-dark.css linguist-generated=true
+flowerink/fonts/** linguist-generated=true

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowerink for Typora — preview</title>
+  <link rel="stylesheet" href="../flowerink.css" id="theme">
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+      document.getElementById('theme').href = '../flowerink-dark.css';
+    }
+  </script>
+</head>
+<body>
+  <div id="write">
+    <pre class="md-meta-block md-end-block">title: Flowerink Typora 主题样张
+date: 2026-12-18
+tags: [typora, 主题, 花墨]</pre>
+
+    <div class="md-toc">
+      <div class="md-toc-content">
+        <div class="md-toc-item md-toc-h1"><a class="md-toc-inner">一级标题：花墨 Typora 主题</a></div>
+        <div class="md-toc-item md-toc-h2"><a class="md-toc-inner">二级标题</a></div>
+        <div class="md-toc-item md-toc-h3"><a class="md-toc-inner">三级标题</a></div>
+        <div class="md-toc-item md-toc-h4"><a class="md-toc-inner">四级标题</a></div>
+        <div class="md-toc-item md-toc-h3"><a class="md-toc-inner">代码块</a></div>
+      </div>
+    </div>
+
+    <h1>一级标题：花墨 Typora 主题</h1>
+    <p>这是正文段落，用来检查 <strong>加粗</strong>、<em>斜体</em>、<code>行内代码</code>、<a href="#">链接</a> 与 <kbd>Ctrl</kbd> + <kbd>S</kbd> 的显示效果。中英文混排：Flowerink Theme 2026。</p>
+
+    <blockquote>
+      <p>引用块：花墨的正文排版由 <code>markdown-zaihua.css</code> 统一负责。</p>
+      <p>第二段引用，用来检查引用块的底色、左侧品牌条与引号装饰。</p>
+    </blockquote>
+
+    <h2>二级标题</h2>
+    <h3>三级标题</h3>
+    <h4>四级标题</h4>
+
+    <ul>
+      <li>无序列表项一</li>
+      <li>列表项二<ul><li>嵌套列表</li></ul></li>
+      <li>列表项三</li>
+    </ul>
+    <ol>
+      <li>有序列表一</li>
+      <li>有序列表二</li>
+      <li>有序列表三</li>
+    </ol>
+    <ul class="task-list">
+      <li class="md-task-list-item"><input type="checkbox" checked> 已完成任务</li>
+      <li class="md-task-list-item"><input type="checkbox"> 未完成任务</li>
+    </ul>
+
+    <h3>代码块</h3>
+    <pre class="md-fences md-end-block ty-contain-cm modeLoaded" lang="ts"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div class="CodeMirror-scroll"><div class="CodeMirror-sizer"><div class="CodeMirror-lines"><div class="CodeMirror-code"><div class="CodeMirror-line"><pre class="CodeMirror-line"><span role="presentation"><span class="cm-keyword">export</span> <span class="cm-keyword">function</span> <span class="cm-def">greet</span>(<span class="cm-variable">name</span>: <span class="cm-variable-2">string</span>): <span class="cm-variable-2">string</span> {</span></pre></div><div class="CodeMirror-line"><pre class="CodeMirror-line"><span role="presentation">  <span class="cm-comment">// 注释：暖色代码高亮</span></span></pre></div><div class="CodeMirror-line"><pre class="CodeMirror-line"><span role="presentation">  <span class="cm-keyword">const</span> <span class="cm-variable">total</span> <span class="cm-operator">=</span> <span class="cm-number">42</span>;</span></pre></div><div class="CodeMirror-line"><pre class="CodeMirror-line"><span role="presentation">  <span class="cm-keyword">return</span> <span class="cm-string">`Hello, ${name}!`</span>;</span></pre></div><div class="CodeMirror-line"><pre class="CodeMirror-line"><span role="presentation">}</span></pre></div></div></div></div></div></div></pre>
+
+    <h3>表格</h3>
+    <figure class="md-table-fig">
+      <table class="md-table">
+        <thead>
+          <tr><th>元素</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>表格</td><td>表头浅底、隔行变色</td></tr>
+          <tr><td>代码</td><td>深色面板</td></tr>
+          <tr><td>引用</td><td>左侧品牌条</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <h3>图片</h3>
+    <p><span class="md-image"><img src="../sample/sample-image.svg" alt="Flowerink 样张占位图"></span></p>
+
+    <h3>提示块</h3>
+    <div class="md-alert md-alert-note">
+      <div class="md-alert-text-container"><div class="md-alert-text">Note</div></div>
+      <p>GitHub 风格提示块，用来检查 <code>.md-alert</code> 的样式。</p>
+    </div>
+
+    <div class="md-hr md-end-block"><hr></div>
+
+    <p><a href="#">返回顶部</a></p>
+  </div>
+</body>
+</html>

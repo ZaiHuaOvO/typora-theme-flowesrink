@@ -1,0 +1,239 @@
+/* ===================================
+   Typora 适配层（本仓库维护，不随主站同步覆盖）
+   生成脚本已把主站 markdown-zaihua.css 的 #currentAnchor 映射成 #write；
+   这里只补 Typora 编辑器特有的 DOM、外壳变量与冲突重置。
+   =================================== */
+
+/* ── Typora 外壳变量：全部指向主站 token ── */
+:root {
+  --bg-color: var(--fi-bg-page);
+  --text-color: var(--fi-text);
+  --select-text-bg-color: var(--fi-selection-bg);
+  --select-text-font-color: var(--fi-selection-text);
+  --monospace: var(--fi-font-mono);
+  --side-bar-bg-color: var(--fi-surface);
+  --control-text-color: var(--fi-text-caption);
+  --control-text-hover-color: var(--fi-text);
+  --window-border: 1px solid var(--fi-border);
+  --active-file-bg-color: var(--fi-highlight-bg);
+  --active-file-text-color: var(--fi-primary);
+  --active-file-border-color: var(--fi-primary);
+  --item-hover-bg-color: var(--fi-surface-soft);
+  --item-hover-text-color: var(--fi-text);
+  --primary-color: var(--fi-primary);
+  --primary-btn-border-color: var(--fi-primary);
+  --primary-btn-text-color: var(--fi-text-inverse);
+  --search-select-bg-color: var(--fi-highlight-bg);
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--fi-bg-page);
+  color: var(--fi-text);
+  font-family: var(--fi-font-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--fi-bg-page);
+  color: var(--fi-text);
+  font-family: var(--fi-font-base);
+}
+
+/* ── 编辑区版心：与主站文章阅读列一致（正文 720px + gutter） ── */
+#write {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+  overflow-x: visible;
+}
+
+@media only screen and (min-width: 1400px) {
+  #write {
+    max-width: 800px;
+  }
+}
+
+#write:focus {
+  outline: none;
+}
+
+/* ── 侧栏 ── */
+#typora-sidebar {
+  color: var(--text-color);
+}
+
+/* ── 滚动条（对齐主站 styles.css） ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fi-primary) 18%, transparent);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--fi-primary) 50%, transparent);
+}
+
+/* ── 代码块：Typora 用 pre.md-fences 包一层 CodeMirror；
+      内层 <pre class="CodeMirror-line"> 必须摆脱主站 #write pre 的面板样式 ── */
+#write pre.md-fences {
+  padding: 1.55rem 1rem 1.25rem;
+  border-radius: 12px;
+}
+
+#write .md-fences .CodeMirror {
+  background: transparent;
+  color: inherit;
+  font-family: var(--fi-font-mono);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+#write .md-fences .CodeMirror-gutters {
+  background: transparent;
+  border: 0;
+}
+
+#write .md-fences .CodeMirror-linenumber {
+  color: rgba(244, 237, 230, 0.38);
+}
+
+#write .CodeMirror pre {
+  position: static;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  overflow: visible;
+  white-space: pre-wrap;
+}
+
+#write .CodeMirror pre::before {
+  content: none;
+}
+
+/* @@CODE_HIGHLIGHT@@ */
+
+/* ── 行内代码兜底：主站只覆盖 p/li/td/blockquote/h1–h4 内的 code ── */
+#write code {
+  font-family: var(--fi-font-mono);
+  font-size: 0.85em;
+  color: var(--md-brand);
+  background: var(--md-code-inline-bg);
+  border: 1px solid var(--md-code-inline-border);
+  border-radius: 6px;
+  padding: 0.15rem 0.45rem;
+  font-weight: 450;
+}
+
+/* 代码块里的 code（导出 HTML 结构）不套行内代码样式 */
+#write pre code {
+  font-family: var(--fi-font-mono);
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: transparent !important;
+  border: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+
+/* ── Front matter（YAML / TOML） ── */
+#write pre.md-meta-block {
+  padding: 1rem 1.1rem;
+  background: var(--fi-surface-soft);
+  color: var(--fi-text-caption);
+  border: 1px solid var(--md-divider);
+  border-radius: 10px;
+  box-shadow: none;
+  font-family: var(--fi-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+#write pre.md-meta-block::before {
+  content: none;
+}
+
+/* ── 任务列表：Typora 用 .md-task-list-item ── */
+#write .md-task-list-item {
+  list-style: none;
+}
+
+#write .md-task-list-item > input {
+  margin-left: -1.5rem;
+  margin-right: 0.4rem;
+}
+
+/* ── 目录（[toc]） ── */
+#write .md-toc {
+  padding: 0.4rem 0;
+}
+
+#write .md-toc-item {
+  color: var(--md-brand);
+}
+
+#write .md-toc-item a,
+#write .md-toc-item a:hover {
+  border-bottom: 0;
+}
+
+#write .md-toc-inner:hover {
+  color: var(--md-brand-hover);
+}
+
+/* ── GitHub 风格提示块（Typora .md-alert） ── */
+#write .md-alert {
+  padding: 0.85rem 1.1rem 0.85rem 1.9rem;
+  border-left: 4px solid var(--md-blockquote-border);
+  border-radius: 0 10px 10px 0;
+  background: var(--md-blockquote-bg);
+  color: var(--md-body);
+}
+
+#write .md-alert .md-alert-text {
+  color: var(--md-heading);
+}
+
+/* ── 分割线：Typora 编辑态是 div.md-hr > hr，小花饰画在容器上避免被 hr 裁切 ── */
+#write .md-hr {
+  position: relative;
+  height: 1px;
+  margin: 2.5rem 0;
+  background: linear-gradient(to right, transparent, var(--md-divider), transparent);
+  overflow: visible;
+}
+
+#write .md-hr > hr {
+  display: none;
+}
+
+#write .md-hr::before {
+  content: 'ฅ•ω•ฅ';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 0.9rem;
+  font-size: 0.95rem;
+  font-family: var(--fi-font-base);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  color: var(--md-brand);
+  background: var(--fi-bg-page);
+}
