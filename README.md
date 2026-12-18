@@ -58,7 +58,7 @@ powershell -ExecutionPolicy Bypass -File scripts\sync.ps1
 ## 在其他设备安装
 
 ```powershell
-git clone https://github.com/ZaiHuaOvO/-typora-theme-flowerink.git typora-theme-flowerink
+git clone https://github.com/ZaiHuaOvO/typora-theme-flowerink.git typora-theme-flowerink
 cd typora-theme-flowerink
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 macOS / Linux：
 
 ```bash
-git clone https://github.com/ZaiHuaOvO/-typora-theme-flowerink.git typora-theme-flowerink
+git clone https://github.com/ZaiHuaOvO/typora-theme-flowerink.git typora-theme-flowerink
 cd typora-theme-flowerink
 ./scripts/install.sh          # 加 --link 可改为符号链接安装
 ```
