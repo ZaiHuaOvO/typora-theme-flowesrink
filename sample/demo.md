@@ -53,6 +53,44 @@ export function greet(name: string): string {
 ### 图片
 
 ![Flowerink 样张占位图](./sample-image.svg)
+> 照片说明：图片后紧跟的引用块会显示为居中图注。
+
+### 推荐卡片
+
+<a class="fi-md-card" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
+  <span class="fi-md-card__title">FlowersInkV2</span>
+  <span class="fi-md-card__desc">花墨博客主站：未提供 logo 的 GitHub 链接自动绘制 GitHub 标记。</span>
+</a>
+
+<a class="fi-md-card" href="https://flowersink.com">
+  <img class="fi-md-card__logo" src="./gallery-2.svg" alt="">
+  <span class="fi-md-card__title">自定义 logo</span>
+  <span class="fi-md-card__desc">提供 logo 地址时直接显示给出的图片地址。</span>
+</a>
+
+<a class="fi-md-card" href="https://example.com">
+  <span class="fi-md-card__title">默认兜底标记</span>
+  <span class="fi-md-card__desc">既没有 logo、也不是 GitHub 链接时显示花墨默认标记。</span>
+</a>
+
+### 多图与堆叠图片
+
+<div class="fi-md-gallery">
+  <img src="./gallery-1.svg" alt="图 01：暖棕山林">
+  <img src="./gallery-2.svg" alt="图 02：灰绿方形">
+</div>
+
+<div class="fi-md-gallery">
+  <img src="./gallery-1.svg" alt="图 01：暖棕山林">
+  <img src="./gallery-2.svg" alt="图 02：灰绿方形">
+  <img src="./gallery-3.svg" alt="图 03：暮色远山">
+  <img src="./gallery-4.svg" alt="图 04：暖黄原野">
+  <img src="./gallery-5.svg" alt="图 05：玫瑰晚霞">
+</div>
+
+### 模糊剧透
+
+普通文字之间可以插入 <span class="fi-md-spoiler" tabindex="0">被细腻模糊处理的剧透内容</span>，在 Typora 里悬停或点击聚焦即可显形。
 
 ### 提示块
 

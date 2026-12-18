@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowerink for Typora — components preview</title>
+  <link rel="stylesheet" href="../flowerink.css" id="theme">
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+      document.getElementById('theme').href = '../flowerink-dark.css';
+    }
+  </script>
+</head>
+<body>
+  <div id="write">
+    <h1>公共 Markdown 组件</h1>
+    <p>以下为花墨公共组件在 Typora 主题中的静态渲染。卡片、多图与剧透与主站共用同一份 <code>markdown-components.css</code>；Typora 不执行脚本，交互部分以静态或焦点态呈现。</p>
+
+    <h2>推荐卡片</h2>
+    <p>未提供 logo 的 GitHub 链接自动绘制 GitHub 标记：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <a class="fi-md-card" href="https://github.com/ZaiHuaOvO/FlowersInkV2">
+          <span class="fi-md-card__title">FlowersInkV2</span>
+          <span class="fi-md-card__desc">花墨博客主站：Angular 21 纯客户端构建，暖棕纸张质感的个人空间。</span>
+        </a>
+      </div>
+    </div>
+
+    <p>提供 logo 地址时直接显示自定义 logo：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <a class="fi-md-card" href="https://flowersink.com">
+          <img class="fi-md-card__logo" src="../sample/gallery-2.svg" alt="">
+          <span class="fi-md-card__title">花墨</span>
+          <span class="fi-md-card__desc">右侧两行分别是标题与介绍，介绍最多显示两行。</span>
+        </a>
+      </div>
+    </div>
+
+    <p>既没有 logo、也不是 GitHub 链接时使用默认兜底标记：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <a class="fi-md-card" href="https://example.com">
+          <span class="fi-md-card__title">推荐网址 · 默认标记</span>
+          <span class="fi-md-card__desc">左侧为花墨品牌渐变的「花」字标记。</span>
+        </a>
+      </div>
+    </div>
+
+    <p>没有介绍文字时，标题自动与 logo 垂直居中：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <a class="fi-md-card" href="https://github.com/ZaiHuaOvO">
+          <span class="fi-md-card__title">ZaiHuaOvO</span>
+        </a>
+      </div>
+    </div>
+
+    <h2>多图与堆叠图片</h2>
+    <p>两张图片并排，宽度占正文 95%，各占 50%，保持原比例：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <div class="fi-md-gallery">
+          <img src="../sample/gallery-1.svg" alt="图 01：暖棕山林">
+          <img src="../sample/gallery-2.svg" alt="图 02：灰绿方形">
+        </div>
+      </div>
+    </div>
+
+    <p>三张及以上在 Typora 中呈现静态扇形堆叠（主站会升级为可翻页、可放大的画廊）：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <div class="fi-md-gallery">
+          <img src="../sample/gallery-1.svg" alt="图 01：暖棕山林">
+          <img src="../sample/gallery-2.svg" alt="图 02：灰绿方形">
+          <img src="../sample/gallery-3.svg" alt="图 03：暮色远山">
+          <img src="../sample/gallery-4.svg" alt="图 04：暖黄原野">
+          <img src="../sample/gallery-5.svg" alt="图 05：玫瑰晚霞">
+        </div>
+      </div>
+    </div>
+
+    <p>只有三张时左右各露出一张：</p>
+    <div class="md-htmlblock-container">
+      <div class="md-htmlblock">
+        <div class="fi-md-gallery">
+          <img src="../sample/gallery-3.svg" alt="图 03：暮色远山">
+          <img src="../sample/gallery-4.svg" alt="图 04：暖黄原野">
+          <img src="../sample/gallery-5.svg" alt="图 05：玫瑰晚霞">
+        </div>
+      </div>
+    </div>
+
+    <h2>模糊剧透</h2>
+    <p>普通文字之间可以插入 <span class="fi-md-spoiler" tabindex="0">被细腻模糊处理的剧透内容</span>，在 Typora 里悬停或点击聚焦即可显形。</p>
+    <p>长句剧透也能自然换行：<span class="fi-md-spoiler" tabindex="0">这是一段比较长的剧透文字，用来确认模糊效果在自动换行时每一行都均匀柔和，不会出现半截清晰半截模糊的割裂感。</span></p>
+
+    <h2>照片说明</h2>
+    <p>图片后紧跟一个引用块，在 Typora 中同样显示为居中图注：</p>
+    <p class="md-end-block"><span class="md-image md-img-loaded"><img src="../sample/sample-image.svg" alt="Flowerink 样张占位图"></span></p>
+    <blockquote>
+      <p>照片说明：图片后紧跟的简短引用块会变成图注。</p>
+    </blockquote>
+
+    <h2>普通引用（对比）</h2>
+    <p>没有紧跟在图片后面的引用不受影响：</p>
+    <blockquote>
+      <p>这是一段普通引用，保留左侧品牌条、浅色底与引号装饰。</p>
+    </blockquote>
+  </div>
+</body>
+</html>

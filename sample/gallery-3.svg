@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9aa8b8"/>
+      <stop offset="100%" stop-color="#4d5c70"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <circle cx="210" cy="150" r="68" fill="#f6f8fb" fill-opacity="0.35"/>
+  <path d="M0 450 Q240 330 480 440 T960 400 L960 600 L0 600 Z" fill="#2c3a4d" fill-opacity="0.4"/>
+  <path d="M0 520 Q260 440 520 510 T960 480 L960 600 L0 600 Z" fill="#1d2836" fill-opacity="0.42"/>
+  <text x="64" y="110" fill="#f6f8fb" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="600">03</text>
+  <text x="64" y="152" fill="#f6f8fb" fill-opacity="0.78" font-family="Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="4">GALLERY SAMPLE</text>
+</svg>

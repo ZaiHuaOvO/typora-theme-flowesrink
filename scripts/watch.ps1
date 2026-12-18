@@ -20,7 +20,8 @@ if (-not (Test-Path -LiteralPath $Source)) {
 
 $watchRel = @(
   "src\app\common_ui\css\fi-tokens.css",
-  "src\app\common_ui\css\markdown-zaihua.css"
+  "src\app\common_ui\css\markdown-zaihua.css",
+  "src\app\common_ui\css\markdown-components.css"
 )
 $fontRel = "src\assets\fonts\_sliced"
 

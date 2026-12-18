@@ -7,18 +7,19 @@
 - `flowerink/fonts/`：从主站复制的 Inter / Noto Sans SC / Noto Emoji 切片字体
 - `scripts/typora-overlay.css`：唯一手工维护的 Typora 适配层
 - `scripts/build-theme.mjs`：从主站源码生成上面两个 CSS 与字体目录
-- `scripts/preview-server.mjs` + `preview/*.html`：浏览器无头预览（`typora.html` 正文、`shell.html` 应用外壳、`settings.html` 设置页；加 `?theme=dark` 切换暗色）
-- `sample/demo.md`：用来在 Typora 里检查主题效果的样张
+- `scripts/preview-server.mjs` + `preview/*.html`：浏览器无头预览（`typora.html` 正文、`components.html` 公共组件、`shell.html` 应用外壳、`settings.html` 设置页；加 `?theme=dark` 切换暗色）
+- `sample/demo.md`：用来在 Typora 里检查主题效果的样张（含公共组件写法）
+- `COMPONENTS.md`：公共组件（推荐卡片、堆叠图片、模糊剧透、照片说明）的写法与两端差异
 
 ## 同步方式
 
-数据源只有主站仓库：`fi-tokens.css`（明暗两套 token）、`markdown-zaihua.css`（正文样式）、`src/assets/fonts/_sliced/`（字体）。生成脚本会：
+数据源只有主站仓库：`fi-tokens.css`（明暗两套 token）、`markdown-zaihua.css`（正文样式）、`markdown-components.css`（公共 Markdown 组件）、`src/assets/fonts/_sliced/`（字体）。生成脚本会：
 
 1. 提取 `:root` / `:root[data-theme='dark']` 两套 token（暗色主题会把明亮块作为结构基底再叠暗色覆盖，确保字体等非颜色 token 也在）；
 2. 提取并改写 `@font-face`，把字体复制到 `flowerink/fonts/`；
-3. 把 `markdown-zaihua.css` 的 `#currentAnchor` 映射为 Typora 的 `#write`；
+3. 把 `markdown-zaihua.css` 与 `markdown-components.css` 的 `#currentAnchor` 映射为 Typora 的 `#write`；
 4. 从主站 Prism 配色解析出 Typora CodeMirror 语法高亮颜色（同时覆盖代码块与源码模式）；
-5. 追加 `scripts/typora-overlay.css`（Typora 外壳、侧栏 / 菜单 / 弹窗 / 状态栏 / 设置页、CodeMirror 冲突重置等）。
+5. 追加 `scripts/typora-overlay.css`（Typora 外壳、侧栏 / 菜单 / 弹窗 / 状态栏 / 设置页、CodeMirror 冲突重置、照片说明等效样式等）。
 
 `flowerink.css`、`flowerink-dark.css` 与 `flowerink/fonts/` 都是生成产物，**不要手改**；要加 Typora 专属规则，改 `scripts/typora-overlay.css`。
 
@@ -53,7 +54,7 @@ powershell -ExecutionPolicy Bypass -File scripts\sync.ps1
 .\watch.cmd
 ```
 
-后台轮询主站的 `fi-tokens.css`、`markdown-zaihua.css` 与字体目录，变化后自动重新生成并重新安装到 Typora 主题目录；重启 Typora 即可看到最新样式。支持 `-Source`、`-Link`、`-IntervalMs`（默认 1500 毫秒）。
+后台轮询主站的 `fi-tokens.css`、`markdown-zaihua.css`、`markdown-components.css` 与字体目录，变化后自动重新生成并重新安装到 Typora 主题目录；重启 Typora 即可看到最新样式。支持 `-Source`、`-Link`、`-IntervalMs`（默认 1500 毫秒）。
 
 ## 在其他设备安装
 
@@ -87,12 +88,14 @@ node scripts/preview-server.mjs
 ```
 
 - 正文样张：`http://localhost:4392/preview/typora.html`（暗色加 `?theme=dark`）
+- 公共组件：`http://localhost:4392/preview/components.html`（亮 / 暗：`?theme=light` / `?theme=dark`）
 - 应用外壳（标题栏 / 侧栏 / 文件树 / 状态栏）：`http://localhost:4392/preview/shell.html`
 - 设置页：`http://localhost:4392/preview/settings.html`
 
 ## 已知边界
 
 - Typora 1.x 主题只有 CSS，没有脚本能力；Typora 2.0 的扩展系统（Beta）不在此仓库范围内。
+- 公共组件在 Typora 中只呈现纯 CSS 部分：堆叠图片是静态扇形、没有翻页与点击放大，模糊剧透靠悬停 / 聚焦显形，GitHub 提交热力图只在主站提供；详见 `COMPONENTS.md`。
 - Windows 原生标题栏与顶部菜单栏（文件 / 编辑 / 段落…）由 Electron 与系统绘制，主题 CSS 无法着色；侧栏、应用内菜单、对话框、查找条、状态栏、源码模式和设置页都由本主题统一覆盖。
 - 主站改版导致 token 选择器或 `#currentAnchor` 结构消失时，`build-theme.mjs` 会报错退出，不会静默生成半成品。
 - 字体来自主站（Inter / Noto Sans SC / Noto Emoji），均为 SIL OFL 授权，随仓库一起分发。

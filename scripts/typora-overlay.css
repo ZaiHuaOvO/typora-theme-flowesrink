@@ -992,3 +992,47 @@ html body .window .ty-tooltip {
   color: var(--md-brand);
   background: var(--fi-bg-page);
 }
+
+/* ── 照片说明：仅含图片的段落 + 紧跟引用，等效主站运行时改写的 figure.md-figure ── */
+#write p:has(> .md-image:only-child):has(+ blockquote),
+#write p:has(> img:only-child):has(+ blockquote) {
+  margin-bottom: 0;
+}
+
+#write p:has(> .md-image:only-child):has(+ blockquote) img,
+#write p:has(> img:only-child):has(+ blockquote) img {
+  margin-bottom: 0;
+}
+
+#write p:has(> .md-image:only-child) + blockquote,
+#write p:has(> img:only-child) + blockquote {
+  margin: var(--fi-space-2) 0 var(--fi-space-6);
+  padding: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--md-figcaption);
+  font-size: var(--fi-font-size-sm);
+  line-height: 1.6;
+  text-align: center;
+}
+
+#write p:has(> .md-image:only-child) + blockquote::before,
+#write p:has(> img:only-child) + blockquote::before {
+  content: none;
+  display: none;
+}
+
+#write p:has(> .md-image:only-child) + blockquote p,
+#write p:has(> img:only-child) + blockquote p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: center;
+}
+
+#write p:has(> .md-image:only-child) + blockquote p + p,
+#write p:has(> img:only-child) + blockquote p + p {
+  margin-top: var(--fi-space-1);
+}
