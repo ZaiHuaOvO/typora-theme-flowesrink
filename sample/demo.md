@@ -86,6 +86,8 @@ export function greet(name: string): string {
   <img src="./gallery-2.svg" alt="图 02：灰绿方形">
 </div>
 
+> 照片墙图注：两张照片居中微倾，不同高度也能平衡展示。
+
 <div class="fi-md-gallery">
   <img src="./gallery-1.svg" alt="图 01：暖棕山林">
   <img src="./gallery-2.svg" alt="图 02：灰绿方形">
@@ -93,6 +95,8 @@ export function greet(name: string): string {
   <img src="./gallery-4.svg" alt="图 04：暖黄原野">
   <img src="./gallery-5.svg" alt="图 05：玫瑰晚霞">
 </div>
+
+> 堆叠图注：五张照片以静态扇形堆叠展示。
 
 ### 模糊剧透
 
