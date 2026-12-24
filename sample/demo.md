@@ -82,11 +82,19 @@ export function greet(name: string): string {
 ### 多图与堆叠图片
 
 <div class="fi-md-gallery">
-  <img src="./gallery-1.svg" alt="图 01：暖棕山林">
-  <img src="./gallery-2.svg" alt="图 02：灰绿方形">
+  <img src="./gallery-1.svg" alt="图 01">
+  <img src="./gallery-2.svg" alt="图 02">
 </div>
 
 > 照片墙图注：两张照片居中微倾，不同高度也能平衡展示。
+
+<div class="fi-md-gallery">
+  <img src="./gallery-1.svg" alt="图 01：暖棕山林">
+  <img src="./gallery-2.svg" alt="图 02：灰绿方形">
+  <img src="./gallery-3.svg" alt="图 03：暮色远山">
+</div>
+
+> 三图照片墙图注：单张略收窄，三张并排也能保持轻盈。
 
 <div class="fi-md-gallery">
   <img src="./gallery-1.svg" alt="图 01：暖棕山林">

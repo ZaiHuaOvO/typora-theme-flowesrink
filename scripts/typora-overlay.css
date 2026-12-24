@@ -1037,7 +1037,7 @@ html body .window .ty-tooltip {
   margin-top: var(--fi-space-1);
 }
 
-/* ── 图集（两张照片墙 / 三张以上堆叠）的引用图注，等效主站 figure.md-figure--gallery ──
+/* ── 图集（2–3 张照片墙 / 四张及以上堆叠）的引用图注，等效主站 figure.md-figure--gallery ──
    Typora 实际 DOM 是 .md-htmlblock > .md-htmlblock-container，引用块跟在 .md-htmlblock 外层的后面 */
 #write .md-htmlblock:has(.md-htmlblock-container > div:only-child > img:nth-child(2):last-child):has(+ blockquote p) .md-htmlblock-container > div:only-child,
 #write .md-htmlblock:has(.md-htmlblock-container > div:only-child > img:nth-child(3)):has(+ blockquote p) .md-htmlblock-container > div:only-child {
