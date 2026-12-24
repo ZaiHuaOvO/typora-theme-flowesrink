@@ -14,55 +14,65 @@
 <body>
   <div id="write">
     <h1>公共 Markdown 组件</h1>
-    <p>以下按 Typora 实际预览 DOM 渲染（原始 HTML 的 <code>class</code> 会被净化剥掉）：卡片、多图与剧透与主站共用同一份 <code>markdown-components.css</code>；Typora 不执行脚本，交互部分以静态或悬停态呈现。</p>
+    <p>以下按 Typora 实际预览 DOM 渲染（HTML 块外层是 <code>.md-htmlblock</code>，里面是 <code>.md-htmlblock-container</code>，原始 HTML 的 <code>class</code> 会被净化剥掉）：卡片、多图与剧透与主站共用同一份 <code>markdown-components.css</code>；Typora 不执行脚本，交互部分以静态或悬停态呈现。</p>
 
     <h2>推荐卡片</h2>
     <p>未提供 logo 的 GitHub 链接自动绘制 GitHub 标记：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <a href="https://github.com/ZaiHuaOvO/FlowersInkV2">
-          <b>FlowersInkV2</b>
-          <small>花墨博客主站：Angular 21 纯客户端构建，暖棕纸张质感的个人空间。</small>
-        </a>
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <a href="https://github.com/ZaiHuaOvO/FlowersInkV2">
+            <b>FlowersInkV2</b>
+            <small>花墨博客主站：Angular 21 纯客户端构建，暖棕纸张质感的个人空间。</small>
+          </a>
+        </div>
       </div>
     </div>
 
     <p>提供 logo 地址时直接显示自定义 logo：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <a href="https://flowersink.com">
-          <img src="../sample/gallery-2.svg" alt="">
-          <b>花墨</b>
-          <small>右侧两行分别是标题与介绍，介绍最多显示两行。</small>
-        </a>
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <a href="https://flowersink.com">
+            <img src="../sample/gallery-2.svg" alt="">
+            <b>花墨</b>
+            <small>右侧两行分别是标题与介绍，介绍最多显示两行。</small>
+          </a>
+        </div>
       </div>
     </div>
 
     <p>既没有 logo、也不是 GitHub 链接时使用默认兜底标记：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <a href="https://example.com">
-          <b>推荐网址 · 默认标记</b>
-          <small>左侧为花墨品牌渐变的「花」字标记。</small>
-        </a>
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <a href="https://example.com">
+            <b>推荐网址 · 默认标记</b>
+            <small>左侧为花墨品牌渐变的「花」字标记。</small>
+          </a>
+        </div>
       </div>
     </div>
 
     <p>没有介绍文字时，标题自动与 logo 垂直居中：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <a href="https://github.com/ZaiHuaOvO">
-          <b>ZaiHuaOvO</b>
-        </a>
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <a href="https://github.com/ZaiHuaOvO">
+            <b>ZaiHuaOvO</b>
+          </a>
+        </div>
       </div>
     </div>
 
     <h2>多图与堆叠图片</h2>
     <p>两张图片呈现居中的拍立得照片墙：轻微倾斜、保留原比例，不同高度垂直居中；下方紧跟引用块会变成底部图注：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <img src="../sample/gallery-1.svg" alt="图 01：暖棕山林">
-        <img src="../sample/gallery-2.svg" alt="图 02：灰绿方形">
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <img src="../sample/gallery-1.svg" alt="图 01：暖棕山林">
+          <img src="../sample/gallery-2.svg" alt="图 02：灰绿方形">
+        </div>
       </div>
     </div>
     <blockquote>
@@ -70,13 +80,15 @@
     </blockquote>
 
     <p>三张及以上在 Typora 中呈现静态扇形堆叠（主站会升级为可翻页、可放大的画廊）；下方同样可以紧跟引用块作为图注：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <img src="../sample/gallery-1.svg" alt="图 01：暖棕山林">
-        <img src="../sample/gallery-2.svg" alt="图 02：灰绿方形">
-        <img src="../sample/gallery-3.svg" alt="图 03：暮色远山">
-        <img src="../sample/gallery-4.svg" alt="图 04：暖黄原野">
-        <img src="../sample/gallery-5.svg" alt="图 05：玫瑰晚霞">
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <img src="../sample/gallery-1.svg" alt="图 01：暖棕山林">
+          <img src="../sample/gallery-2.svg" alt="图 02：灰绿方形">
+          <img src="../sample/gallery-3.svg" alt="图 03：暮色远山">
+          <img src="../sample/gallery-4.svg" alt="图 04：暖黄原野">
+          <img src="../sample/gallery-5.svg" alt="图 05：玫瑰晚霞">
+        </div>
       </div>
     </div>
     <blockquote>
@@ -84,11 +96,13 @@
     </blockquote>
 
     <p>只有三张时左右各露出一张：</p>
-    <div class="md-htmlblock-container">
-      <div>
-        <img src="../sample/gallery-3.svg" alt="图 03：暮色远山">
-        <img src="../sample/gallery-4.svg" alt="图 04：暖黄原野">
-        <img src="../sample/gallery-5.svg" alt="图 05：玫瑰晚霞">
+    <div class="md-htmlblock md-rawblock md-end-block">
+      <div class="md-htmlblock-container md-rawblock-container">
+        <div>
+          <img src="../sample/gallery-3.svg" alt="图 03：暮色远山">
+          <img src="../sample/gallery-4.svg" alt="图 04：暖黄原野">
+          <img src="../sample/gallery-5.svg" alt="图 05：玫瑰晚霞">
+        </div>
       </div>
     </div>
 
